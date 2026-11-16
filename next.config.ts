@@ -55,6 +55,13 @@ const mergedBlogRedirects = isWatermarkRemoverPro
           destination: '/blog/gptzero-review-false-positives',
           statusCode: 301,
         },
+        // /in/en was a mistyped address for the English language page; Google
+        // crawled it and got a 404. Language pages live at /in/<language name>.
+        {
+          source: '/in/en',
+          destination: '/in/english',
+          statusCode: 301,
+        },
       ]
     : []
 

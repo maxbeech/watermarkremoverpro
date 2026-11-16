@@ -315,7 +315,7 @@ export const BLOG_POSTS_B: BlogPost[] = [
     ],
     internalLinks: [
       { href: '/method', label: 'How the WatermarkRemoverPro method works' },
-      { href: '/in/en', label: 'English-language check' },
+      { href: '/in/english', label: 'English-language check' },
       { href: '/for/non-native-english-writers', label: 'WatermarkRemoverPro for non-native English writers' },
       { href: '/blog/what-is-an-ai-watermark-detector', label: 'What is an AI watermark?' },
       { href: '/blog/green-list-watermarking-explained', label: 'Green-list watermarking explained' },
