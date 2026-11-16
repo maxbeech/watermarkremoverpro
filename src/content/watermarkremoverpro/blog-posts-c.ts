@@ -1215,6 +1215,7 @@ export const BLOG_POSTS_C: BlogPost[] = [
       },
     ],
     internalLinks: [
+      { href: '/blog/can-you-make-ai-text-undetectable', label: 'Can you make AI text undetectable? What a measured test shows' },
       { href: '/guide/ai-humanizer-how-it-actually-works', label: 'What an AI humanizer actually does, and cannot promise' },
       { href: '/vs/ai-humanizer-tools', label: 'WatermarkRemoverPro vs other AI humanizer tools' },
       { href: '/rewrite', label: 'Free on-device AI text rewriter' },
@@ -1386,6 +1387,7 @@ export const BLOG_POSTS_C: BlogPost[] = [
       },
     ],
     internalLinks: [
+      { href: '/blog/can-you-make-ai-text-undetectable', label: 'Can you make AI text undetectable? What a measured test shows' },
       { href: '/blog/ai-paraphrasing-tool-detection-risk', label: 'AI paraphrasing tools: why the rewrite still gets flagged' },
       { href: '/blog/turnitin-ai-false-positive-how-to-check', label: 'How to check a Turnitin AI false positive' },
       { href: '/blog/complete-guide-appealing-ai-plagiarism-accusation', label: 'How to appeal an AI plagiarism accusation' },
