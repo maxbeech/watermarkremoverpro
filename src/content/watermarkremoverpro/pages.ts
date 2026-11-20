@@ -681,12 +681,19 @@ const GUIDES: LongTailPage[] = [
     metaDescription:
       'OpenAI says textGrain matched or exceeded SynthID for text in its tests. What each method is, who can detect it, and why neither tells you who wrote a passage.',
     intro:
-      'SynthID for text came out of Google DeepMind and has been the reference point for text watermarking; the watermarking Anthropic announced in August is reported to be built on it. OpenAI’s textGrain is the newest entrant, and OpenAI says it matched or exceeded SynthID in its own evaluations.',
+      'SynthID for text came out of Google DeepMind and was published in Nature in 2024; it has been the reference point for text watermarking. Anthropic’s August 2026 mark is described by Anthropic as a version of that SynthID-Text approach. OpenAI’s textGrain is the newest entrant, and OpenAI says it matched or exceeded SynthID in its own evaluations.',
     sections: [
       {
         heading: 'Same family, different implementations',
         body: [
           'Both embed a keyed statistical signal in word choice during generation. Neither adds visible marks or metadata. Both are therefore carried by copy and paste, both weaken with heavy editing, translation and short length, and both need a key to detect.',
+          'The implementations differ. SynthID Text is applied as a logits processor in the generation pipeline, after top-K and top-P filtering. According to one secondary summary of OpenAI’s technical report, textGrain couples token generation to keyed randomness through an optimal-transport formulation, with costs based on Gumbel random variables and KL regularisation. That description has not been checked against the report itself, which should be read directly on OpenAI’s site.',
+        ],
+      },
+      {
+        heading: 'What Anthropic has said about its mark',
+        body: [
+          'Per reporting on Anthropic’s support and explainer pages, Anthropic says the mark adds no extra tokens and does not affect quality, and that it cannot tell “Claude wrote this” apart from “Claude heavily edited this”. Rewriting can remove the mark, and a mark does not identify a user. Coverage: https://techcrunch.com/2026/08/11/anthropic-says-it-will-watermark-text-generated-by-its-ai-models/ and https://searchenginejournal.com/anthropic-reveals-what-the-watermark-is-and-how-it-can-be-defeated/585930. Anthropic’s own pages are the authority on scope and rollout.',
         ],
       },
       {

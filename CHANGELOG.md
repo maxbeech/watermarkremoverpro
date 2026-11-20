@@ -5,6 +5,16 @@
 
 # Changelog
 
+## 2026-11-20: Weekly content lifecycle pass, textGrain vs SynthID refreshed (WatermarkRemoverPro)
+
+Acted on the REFRESH verdict for `/guide/textgrain-vs-synthid` (10 impressions, average position 15.5 over 90 days). It was the only row due this run.
+
+- **Refreshed.** The intro said the Anthropic mark "is reported to be built on" SynthID, with no source. It now says Anthropic describes its approach as a version of SynthID-Text, which is the reporting's own description of Anthropic's explainer. Added a section, "What Anthropic has said about its mark", covering no added tokens, the inability to tell "wrote this" from "heavily edited this", that rewriting can remove the mark, and that a mark does not identify a user. Sources: TechCrunch (11 August 2026) and SEJ.
+- **Mechanism flagged as unverified.** Added the implementation difference (SynthID Text as a logits processor; textGrain as described by one secondary summary of OpenAI's technical report). The page says that summary has not been checked against the report and should be read directly.
+- **No change to dates.** The guide template renders no visible date.
+- **Tests.** `tests/textgrain-vs-synthid-refresh.test.ts` pins the sourcing and the flagged wording, and checks for em dashes.
+- **Noticed, not changed.** `tests/house-style.test.ts` (two cases) and `tests/product-constraints.test.ts` (one case) fail on `main` before this change, and `tsc` reports missing generated brand PNGs in a clean checkout. Not part of this pass.
+
 ## 2026-11-10: Weekly content lifecycle pass, ChatGPT vs Claude refreshed (WatermarkRemoverPro)
 
 Acted on the verdicts from the weekly Search Console scoring (90-day window). Three rows were due; one was refreshed, two were closed without a file change.
