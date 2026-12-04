@@ -63,6 +63,6 @@ describe('guide/textgrain-vs-synthid: refreshed sourcing', () => {
 
   it('contains no em dashes in the refreshed copy', () => {
     const text = allText(getPage())
-    expect(text, 'em dash in refreshed copy').not.toContain('—')
+    expect(text, 'em dash in refreshed copy').not.toContain('\u2014')
   })
 })

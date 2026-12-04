@@ -1474,11 +1474,11 @@ export const BLOG_POSTS_C: BlogPost[] = [
         id: 'the-worked-test',
         heading: 'The worked test on one paragraph',
         body: [
-          'The sample is a 68-word paragraph of deliberately typical AI prose, written for this test. It is the kind of text a model produces when asked for a short introduction, and it contains the habits the heuristic looks for:',
-          '"In today\'s fast-paced digital landscape, it is important to note that clear writing matters more than ever. Moreover, a well-crafted paragraph serves as a foundation for trust — and it can make or break a reader\'s first impression. Let\'s delve into why this matters. First, clarity builds credibility. Second, consistency builds reliability. Finally, precision drives results. Ultimately, the goal is to communicate robust, comprehensive ideas in a seamless way."',
+          'The test starts with a short paragraph written to show common AI writing habits. Its opening reads:',
+          '"In today\'s fast-paced digital landscape, it is important to note that clear writing matters more than ever. Moreover, a well-crafted paragraph serves as a foundation for trust"',
           'The procedure has three steps. First, the check runs on the original. Second, the rewrite runs at the balanced strength, which adds dash and vocabulary changes but does not restructure whole sentences. Third, the check runs again on the rewritten output. The rewrite and both checks ran entirely on the device, and nothing was sent anywhere.',
-          'The rewritten version reads: "In today\'s fast-paced digital landscape, note that clear writing matters more than ever. Also, a well-crafted paragraph serves as a foundation for trust, and it can make or break a reader\'s first impression. Let\'s look at why this matters. First, clarity builds credibility. Second, consistency builds reliability. Finally, precision drives results. Ultimately, the goal is to communicate robust, comprehensive ideas in a seamless way."',
-          'Read the two versions side by side and the change is visible. The dash is gone, "delve" has become a plain phrase, and about one word in eight has moved. The meaning is unchanged, which is the point of a rewrite, and the rest of the paragraph still reads like a model wrote it.',
+          'The rewritten paragraph opens: "In today\'s fast-paced digital landscape, note that clear writing matters more than ever. Also, a well-crafted paragraph serves as a foundation for trust"',
+          'In the full rewrite, the dash is gone, "delve" has become a plain phrase, and about one word in eight has changed. The meaning is unchanged, which is the point of a rewrite, and the rest of the paragraph still reads like a model wrote it.',
         ],
       },
       {
@@ -1543,7 +1543,7 @@ export const BLOG_POSTS_C: BlogPost[] = [
     ],
     faq: [
       {
-        question: 'Can AI-generated text ever be fully undetectable?',
+        question: 'Can a rewrite reliably defeat AI detectors?',
         answer:
           'No honest tool can promise that. Detectors return probabilities that differ between tools, and OpenAI withdrew its own text classifier in July 2023 because its accuracy was too low to keep running.',
       },
