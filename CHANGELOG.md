@@ -1,3 +1,11 @@
+## 2026-12-04: Detection guide examples
+
+- Label the excerpts from the published rewrite test and preserve its measured results. Use plain wording for the detector FAQ.
+
+## 2026-12-04: Analytics identity session reads
+
+- Return an uncached 503 when the session or account cannot be read. A verified sign-out still returns 204.
+
 ## 2026-11-06: Separate successful analysis from completion diagnostics
 
 - Add `check_succeeded` for actual supported analyses. Preserve `check_completed` diagnostics for empty, unsupported and undetermined inputs.

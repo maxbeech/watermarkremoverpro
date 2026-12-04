@@ -123,29 +123,27 @@ export async function ensureAccount(userId: string, email: string, name?: string
   return rows[0]?.plan === 'pro' ? 'pro' : 'free'
 }
 
-/**
- * Who is calling, and what they are entitled to.
- *
- * Returns ANONYMOUS when there is no session OR when the database is
- * unavailable. That second case is deliberate: with no database we cannot
- * establish entitlement, and the safe reading of "cannot establish" is "not
- * entitled", never "assume Pro".
- */
+/** Read the verified session and account. A retrieval failure reaches the caller. */
+export async function readEntitlements(): Promise<Entitlements> {
+  const session = await auth().api.getSession({ headers: await headers() })
+  if (!session?.user) return ANONYMOUS
+
+  const plan = await ensureAccount(session.user.id, session.user.email, session.user.name)
+  return {
+    signedIn: true,
+    pro: plan === 'pro',
+    plan,
+    userId: session.user.id,
+    email: session.user.email,
+  }
+}
+
+/** Let pages render without granting entitlements when the session store is unavailable. */
 export async function currentEntitlements(): Promise<Entitlements> {
   if (!process.env.DATABASE_URL) return ANONYMOUS
 
   try {
-    const session = await auth().api.getSession({ headers: await headers() })
-    if (!session?.user) return ANONYMOUS
-
-    const plan = await ensureAccount(session.user.id, session.user.email, session.user.name)
-    return {
-      signedIn: true,
-      pro: plan === 'pro',
-      plan,
-      userId: session.user.id,
-      email: session.user.email,
-    }
+    return await readEntitlements()
   } catch (err) {
     // Treated as signed out so a page still renders, but a broken session
     // lookup is a real fault (database down, bad secret), so it becomes an issue.
