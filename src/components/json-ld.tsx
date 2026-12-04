@@ -139,7 +139,7 @@ export function blogPostingLd(post: {
     image: [post.heroImageSrc],
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
-    author: { '@type': 'Organization', name: post.author },
+    author: { '@type': 'Organization', '@id': `${SITE.url}/#content-team`, name: post.author, url: SITE.url },
     publisher: {
       '@type': 'Organization',
       name: SITE.name,
