@@ -155,7 +155,7 @@ try {
     '/', '/check', '/method', '/verify', '/limits', '/pricing', '/docs/api', '/docs/mcp',
     '/for', '/vs', '/guide', '/in',
     '/for/university-students', '/for/non-native-english-writers', '/vs/gptzero',
-    '/vs/turnitin-ai-detector', '/guide/claude-ai-watermark', '/guide/ai-detection-false-positive',
+    '/blog/turnitin-ai-detector-vs-watermarkremoverpro', '/guide/claude-ai-watermark', '/guide/ai-detection-false-positive',
     '/in/spanish', '/signup', '/login',
   ]
   let bad = 0

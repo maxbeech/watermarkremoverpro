@@ -1,3 +1,11 @@
+## 2026-12-09: Weekly content lifecycle pass, Turnitin comparison consolidated (WatermarkRemoverPro)
+
+Acted on the CONSOLIDATE verdict for `/vs/turnitin-ai-detector` (3 impressions, average position 6 over 90 days). Its sibling, the Turnitin review `/blog/turnitin-ai-detector-vs-watermarkremoverpro`, had 7 impressions and carries the same comparison in full, so the review is the surviving URL. This is the same pattern as the GPTZero merge.
+
+- **Consolidated.** The template comparison seed is removed from `src/content/watermarkremoverpro/pages.ts`, so the page leaves the sitemap and the `/vs` index. `/vs/turnitin-ai-detector` now answers 301 to the review (`next.config.ts`).
+- **Internal links repointed.** The guide's body text, the footer "vs Turnitin" link and the e2e page list now name the review. The `ai-detector-comparison-2026` post drops its duplicate `/vs/` link, since it already links the review. The review drops its link to the page it replaces, so it no longer links to itself.
+- **Tests.** `tests/vs-comparison-consolidation.test.ts` pins the merge: no `/vs/turnitin-ai-detector` page is generated, no internal link points at it, the review does not link to itself, and the 301 rule exists.
+
 ## 2026-12-04: Detection guide examples
 
 - Label the excerpts from the published rewrite test and preserve its measured results. Use plain wording for the detector FAQ.

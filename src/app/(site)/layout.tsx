@@ -104,7 +104,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
               Green-list watermarking explained
             </FooterLink>
             <FooterLink href="/vs/originality-ai">vs Originality.ai</FooterLink>
-            <FooterLink href="/vs/turnitin-ai-detector">vs Turnitin</FooterLink>
+            <FooterLink href="/blog/turnitin-ai-detector-vs-watermarkremoverpro">vs Turnitin</FooterLink>
             <FooterLink href="/in/english">English</FooterLink>
             <FooterLink href="/in/german">German</FooterLink>
           </div>

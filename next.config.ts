@@ -55,6 +55,13 @@ const mergedBlogRedirects = isWatermarkRemoverPro
           destination: '/blog/gptzero-review-false-positives',
           statusCode: 301,
         },
+        // /vs/turnitin-ai-detector was a template comparison with the same subject
+        // as the Turnitin review, which carries the comparison in full.
+        {
+          source: '/vs/turnitin-ai-detector',
+          destination: '/blog/turnitin-ai-detector-vs-watermarkremoverpro',
+          statusCode: 301,
+        },
         // /in/en was a mistyped address for the English language page; Google
         // crawled it and got a 404. Language pages live at /in/<language name>.
         {

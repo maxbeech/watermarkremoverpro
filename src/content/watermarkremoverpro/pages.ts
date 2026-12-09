@@ -273,21 +273,11 @@ interface ComparisonSeed {
   kind?: 'detector' | 'humanizer'
 }
 
+// /vs/turnitin-ai-detector was merged into the Turnitin review
+// (/blog/turnitin-ai-detector-vs-watermarkremoverpro), which carries the same
+// comparison in full. Its seed is removed here, and next.config.ts answers the
+// old URL with a 301. See tests/vs-comparison-consolidation.test.ts.
 const COMPARISON_SEEDS: ComparisonSeed[] = [
-  {
-    slug: 'turnitin-ai-detector',
-    competitor: 'Turnitin’s AI writing indicator',
-    metaTitle: 'WatermarkRemoverPro vs Turnitin’s AI detector: they answer different questions',
-    whatItIs: [
-      'Turnitin’s AI writing indicator is an institutional product. It is bought by a university, run against work students submit, and reports a percentage to a marker. The student is the subject of the check, not its user, and generally cannot run it themselves or see how it reached its figure.',
-      'It is a classifier: it was trained to separate human-written from machine-written text and outputs a confidence. That approach has a false positive rate, which is why institutions are advised not to treat the indicator as proof on its own.',
-    ],
-    keyDifference: [
-      'WatermarkRemoverPro is the mirror image. You run it, on your own writing, and it is built around the question a person on the receiving end of an accusation actually has.',
-      'It also measures a different thing. Turnitin’s indicator judges whether text reads as machine-generated. WatermarkRemoverPro tests for a provenance mark, a deliberate statistical signature placed at generation time, and reports the style measurement separately, explicitly labelled as a statement about register rather than provenance.',
-      'WatermarkRemoverPro cannot tell you what Turnitin will say about your document, and does not claim to. Nothing outside Turnitin can, because their model is theirs.',
-    ],
-  },
   {
     slug: 'originality-ai',
     competitor: 'Originality.ai',
@@ -982,7 +972,7 @@ const GUIDES: LongTailPage[] = [
       {
         heading: 'What Turnitin\'s AI indicator actually measures',
         body: [
-          'Turnitin\'s AI writing indicator is a classifier: it was trained to separate human-written from machine-written text and reports a confidence score, not a deliberate statistical mark placed at generation time. See /vs/turnitin-ai-detector for the fuller comparison.',
+          'Turnitin\'s AI writing indicator is a classifier: it was trained to separate human-written from machine-written text and reports a confidence score, not a deliberate statistical mark placed at generation time. See /blog/turnitin-ai-detector-vs-watermarkremoverpro for the fuller comparison.',
           'A rewrite tool that changes word choice, sentence rhythm and punctuation habits can measurably shift the statistical patterns a classifier keys on. That is a real, falsifiable effect. It is also not something any tool, WatermarkRemoverPro included, can turn into a guaranteed outcome against a specific institution\'s specific classifier, which is trained on its own data and never disclosed in detail.',
         ],
       },

@@ -664,7 +664,6 @@ export const BLOG_POSTS_A: BlogPost[] = [
       },
     ],
     internalLinks: [
-      { href: "/vs/turnitin-ai-detector", label: "WatermarkRemoverPro vs Turnitin AI detector" },
       { href: "/check", label: "Try the free Check page" },
       { href: "/guide/ai-detection-false-positive", label: "Guide: AI detection false positives" },
       { href: "/for/university-students", label: "For university students" },
