@@ -381,7 +381,7 @@ export const BLOG_POSTS_B: BlogPost[] = [
       },
       {
         id: 'the-headline-numbers-gptzero-publishes',
-        heading: 'The headline numbers GPTZero publishes',
+        heading: 'Is GPTZero accurate? The headline numbers it publishes',
         body: [
           'On its own site, GPTZero states 99% accuracy as its top-line figure. It also says it has been de-biased for ESL learners, with a false positive rate of around 1% for that group specifically, and states 96.5% accuracy on documents that mix human and AI writing together, a harder case than a document that is purely one or the other.',
           'It is worth giving GPTZero credit for one line in particular: it states plainly, in its own words, that "no AI detector is 100% accurate." That is a more honest baseline position than plenty of tools in this space take.',

@@ -85,3 +85,26 @@ sister site's pages or phrasing.
 - `/for/writers-in-the-eu`: EU-based students, freelancers, marketers; privacy angle.
 Rule: "make it sound like you", never "undetectable". The site states it cannot
 read OpenAI's mark.
+
+## 2026-12-11: Search Console sweep (90 days to 2026-12-10)
+
+Volumes are Google Ads Keyword Planner, US, queried 2026-12-11 (12-month average; last month in brackets). Search Console: the homepage carries almost all clicks (62, all brand queries: "neverprompted", "never prompt"); every content page is at 0 to 2 clicks.
+
+| Keyword | Vol (mo) | Page that owns it | Note |
+|---|---|---|---|
+| best ai humanizer | 12,100 (27,100) | `/blog/ai-humanizer-tools-compared-2026` | Rising fast. 32 impressions at position 84 for "best ai text humanizers 2026". Needs links more than a retitle. |
+| does this sound like ai | 4,400 (9,900) | `/guide/does-my-writing-sound-like-ai` | 14 times the volume of the guide's old target, `does my writing sound like ai` (140). The guide is at position 17 to 59. Retitled "Does This Sound Like AI?" and the snippet names both phrasings. |
+| chatgpt watermark | 2,400 (5,400) | `/guide/what-is-textgrain`, `/blog/chatgpt-hidden-watermark-europe-your-writing` | The guide is at position 1 to 3 for the plain-English forms but only 230 impressions. |
+| does chatgpt have a watermark | 880 (1,900) | `/guide/does-chatgpt-watermark-its-text` | Position 35 to 90 across twenty phrasings. Needs links. |
+| does chatgpt watermark text | 480 (1,600) | same | |
+| how to remove chatgpt watermark | 210 (320) | `/guide/how-to-remove-chatgpt-watermark-from-text` | Position 70 to 100. |
+| textgrain | 140 (590) | `/guide/what-is-textgrain` | Position 9.5 for "text grain". |
+| does google penalize ai content | 90 | `/blog/does-google-penalize-ai-written-content` | Position 9.3, 163 impressions, no clicks. |
+| why does grammarly flag my writing as ai | 10 | `/guide/why-does-grammarly-flag-my-writing-as-ai` | Position 9.6, 136 impressions: it is matching "grammarly ai" long-tail, not this exact phrase. |
+
+Corrections to the plan above:
+- Section 2 lists `does my writing sound like ai` (140) as a champion. `does this sound like ai` is 4,400 and is the same intent; it is now the lead phrase.
+- `/vs/grammarly` and the Grammarly guide targeted the same question. The comparison page is retitled as a product comparison so the two stop competing.
+- Nine of the fifteen blog posts (the `-what-to-change-first`, `sentence-changer`, `word-rewriter`, `ai-paraphrasing-tool`, `bypass-ai-detector`, `free-ai-humanizer-privacy-checklist`, `why-does-my-essay-get-flagged`, `turnitin-ai-humanizer` and `ai-writing-detector-results` posts) share one five-section template and a placeholder snippet. They target real terms in section 4 but none has an impression yet. Snippets are now unique; see `docs/link-keyword-sweep-2026-12-11.md` for the proposal.
+
+Internal links: every post and every /for, /vs, /guide and /in page now carries a "Keep reading" block from `src/content/related.ts`. The footer's popular-pages row was WatermarkRemoverPro's list (six links 404ed here); it is per brand now.

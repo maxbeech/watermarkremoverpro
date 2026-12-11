@@ -1,3 +1,13 @@
+## 2026-12-11: Links and keyword sweep (WatermarkRemoverPro and NeverPrompted)
+
+Driven by 90 days of Search Console data to 2026-12-10 for both domains. No page was removed, redirected or noindexed.
+
+- **Related reading on every page.** Blog posts used to link onward by hand and the /for, /vs, /guide and /in pages linked to nothing but their index. A cluster map per brand (`src/content/related.ts`) now drives a "Keep reading" block on all of them, grouped by kind, with pages that sit just off page one listed first.
+- **Search titles and snippets.** Nearly every title was over the 60 character mark once the brand suffix was added, and the NeverPrompted guides ending in "| NeverPrompted" showed the brand twice. `src/lib/seo-title.ts` now drops the suffix when it does not fit, and `src/content/seo-overrides.ts` retitles 60 pages and rewrites 61 snippets across both brands to lead with the query people type (for example "Is GPTZero Accurate?", "Turnitin AI False Positive: How to Check Your Essay", "Does This Sound Like AI?"). Nine NeverPrompted blog posts had a 70 character placeholder snippet; each now has its own. On-page headings and structured data are unchanged apart from one GPTZero H2.
+- **Footer.** The popular-pages row was one list of WatermarkRemoverPro URLs shown on both sites, so six of nine links 404ed on neverprompted.com. It is per brand now (`src/content/footer-links.ts`).
+- **Broken link.** A NeverPrompted post linked to `/guide/what-is-an-ai-watermark`, which does not exist; it now links `/guide/what-is-textgrain`.
+- **Tests.** `tests/related-links.test.ts` covers both brands.
+
 ## 2026-12-09: Weekly content lifecycle pass, Turnitin comparison consolidated (WatermarkRemoverPro)
 
 Acted on the CONSOLIDATE verdict for `/vs/turnitin-ai-detector` (3 impressions, average position 6 over 90 days). Its sibling, the Turnitin review `/blog/turnitin-ai-detector-vs-watermarkremoverpro`, had 7 impressions and carries the same comparison in full, so the review is the surviving URL. This is the same pattern as the GPTZero merge.

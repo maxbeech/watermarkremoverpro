@@ -153,3 +153,25 @@ Targets and pages (this brand takes the forensic/compliance angle):
 editing guide. Spike-driven volumes decay (chatgpt watermark fell 9,900 to 390
 within nine months of its last peak), so refresh dates and numbers when
 OpenAI ships detector access.
+
+## 2026-12-11: Search Console sweep (90 days to 2026-12-10)
+
+Volumes are Google Ads Keyword Planner, US, queried 2026-12-11 (12-month average; the last month in brackets). Search Console: 0 to 3 clicks per page so far, most pages at position 40 to 90. The site is young; the levers this pass were titles, snippets and internal links, not new pages.
+
+| Keyword | Vol (mo) | Page that owns it | Note |
+|---|---|---|---|
+| is gptzero accurate | 2,400 (5,400) | `/blog/gptzero-review-false-positives` | 28 impressions at position 71. Retitled "Is GPTZero Accurate?" and a matching H2. The earlier primary keyword, `gptzero false positive`, is only 40/mo. |
+| chatgpt watermark | 2,400 (5,400) | `/guide/chatgpt-watermark` | Position 6 and 103 impressions, no clicks: title was 68 characters and cut. Retitled. |
+| ai watermark detector | 880 (1,900) | `/blog/what-is-an-ai-watermark-detector` | Retitled to lead with the phrase. Queries sit at 70 to 90. |
+| does chatgpt have a watermark | 880 (1,900) | `/guide/chatgpt-watermark` (in the snippet) | Spike driven by the August 2026 EU announcement. |
+| textgrain | 140 (590) | `/guide/textgrain` | Position 14. No data before October 2026. |
+| rewrite text to avoid ai detection | 90 | `/blog/can-a-rewrite-reduce-ai-detection` | 22 impressions at position 45 for the "how to" form. |
+| turnitin ai false positive | 20 | `/blog/turnitin-ai-false-positive-how-to-check` | Position 10.4, 246 impressions, 1 click. Retitled to start with the phrase. Volume is small; the impressions come from long-tail forms. |
+| multilingual ai detector | 70 | `/blog/per-language-ai-detection-accuracy` | Position 47. |
+
+Corrections to the plan above:
+- The 2026-08-11 table's `turnitin ai false positive` 140/mo is stale: it now measures 20/mo (the other figures in that table were not re-queried). The watermark terms above are where the volume is.
+- `/blog/ai-detector-comparison-2026` uses `ai detector api` as its primary keyword, which is the wrong job (it is a detector comparison). The API intent belongs to `/blog/how-to-use-the-watermarkremoverpro-api` and `/docs/api`. Re-point the primary keyword at `ai detector comparison` when the post is next edited.
+- `/blog/turnitin-ai-false-positive-how-to-check`, `/blog/turnitin-ai-detector-vs-watermarkremoverpro` and `/blog/freelance-writers-losing-contracts-ai-detector-errors` all list `turnitin ai false positive` as primary. Only the first should own it.
+
+Internal links: every blog post and every /for, /vs, /guide and /in page now carries a "Keep reading" block from `src/content/related.ts`. The pages above that sit close to page one are listed first inside it.

@@ -13,7 +13,10 @@ import {
 import { BandRule } from '@/components/brand/band'
 import { ButtonLink, Eyebrow, LimitNote, Wrap } from '@/components/brand/ui'
 import { CATEGORY_TONE, findPost, type BlogPost } from '@/content/blog'
-import { SITE } from '@/lib/site'
+import { RelatedReading } from '@/components/related-reading'
+import { seoOverrideFor } from '@/content/seo-overrides'
+import { BRAND_ID, SITE } from '@/lib/site'
+import { seoTitle } from '@/lib/seo-title'
 
 /**
  * One renderer for every blog post, the same way `long-tail-page.tsx` is one
@@ -59,14 +62,17 @@ export function blogPostMetadata(slug: string): Metadata {
   const post = findPost(slug)
   if (!post) return {}
   const url = `${SITE.url}/blog/${post.slug}`
+  const seo = seoOverrideFor(BRAND_ID, `blog/${post.slug}`)
+  const title = seoTitle(seo.title ?? post.title, SITE.name)
+  const description = seo.description ?? post.metaDescription
   return {
-    title: post.title,
-    description: post.metaDescription,
+    title,
+    description,
     alternates: { canonical: `/blog/${post.slug}` },
     authors: [{ name: post.author }],
     openGraph: {
-      title: post.title,
-      description: post.metaDescription,
+      title: title.absolute,
+      description,
       url,
       type: 'article',
       publishedTime: post.publishedAt,
@@ -75,8 +81,8 @@ export function blogPostMetadata(slug: string): Metadata {
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
-      description: post.metaDescription,
+      title: title.absolute,
+      description,
       images: [post.heroImage.src],
     },
   }
@@ -345,6 +351,8 @@ export function BlogPostView({ post }: { post: BlogPost }) {
       </article>
 
       <Faq items={post.faq} title="Questions this post answers" />
+
+      <RelatedReading kind="blog" slug={post.slug} />
     </>
   )
 }

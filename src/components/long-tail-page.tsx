@@ -8,7 +8,10 @@ import { ExhibitFrame, ResultExhibit } from '@/components/marketing/exhibit'
 import { Reveal } from '@/components/marketing/parallax'
 import { markedSpecimenResult } from '@/components/marketing/specimen'
 import { findPage, type LongTailPage } from '@/content/pages'
-import { PLANS, SITE } from '@/lib/site'
+import { RelatedReading } from '@/components/related-reading'
+import { seoOverrideFor } from '@/content/seo-overrides'
+import { BRAND_ID, PLANS, SITE } from '@/lib/site'
+import { seoTitle } from '@/lib/seo-title'
 
 /**
  * One renderer for every long-tail page.
@@ -33,13 +36,16 @@ const GROUP_LABELS: Record<LongTailPage['group'], string> = {
 export function longTailMetadata(group: LongTailPage['group'], slug: string): Metadata {
   const page = findPage(group, slug)
   if (!page) return {}
+  const seo = seoOverrideFor(BRAND_ID, `${group}/${slug}`)
+  const title = seoTitle(seo.title ?? page.metaTitle, SITE.name)
+  const description = seo.description ?? page.metaDescription
   return {
-    title: page.metaTitle,
-    description: page.metaDescription,
+    title,
+    description,
     alternates: { canonical: `/${group}/${slug}` },
     openGraph: {
-      title: page.metaTitle,
-      description: page.metaDescription,
+      title: title.absolute,
+      description,
       url: `${SITE.url}/${group}/${slug}`,
       type: 'article',
     },
@@ -134,6 +140,8 @@ export async function LongTailPageView({ page }: { page: LongTailPage }) {
       </article>
 
       <Faq items={page.faq} />
+
+      <RelatedReading kind={page.group} slug={page.slug} />
     </>
   )
 }

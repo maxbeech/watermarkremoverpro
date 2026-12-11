@@ -562,7 +562,7 @@ const LAUNCH_POSTS: BlogPost[] = [
       },
     ],
     internalLinks: [
-      { href: "/guide/what-is-an-ai-watermark", label: "How AI watermarking actually works" },
+      { href: "/guide/what-is-textgrain", label: "How ChatGPT’s watermark actually works" },
       { href: "/check", label: "Check your own writing’s AI-style patterns" },
       { href: "/method", label: "NeverPrompted’s detection method" },
     ],

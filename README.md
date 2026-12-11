@@ -388,6 +388,18 @@ JSON-LD (plus HowTo or Review where the format calls for it), a featured image
 with keyword-bearing alt text, and is listed in `sitemap.ts` automatically
 because the sitemap reads from `BLOG_POSTS` rather than a hand-maintained list.
 
+Search titles and snippets live apart from the page copy, in
+`src/content/seo-overrides.ts` (per brand, keyed `blog/<slug>` or
+`<group>/<slug>`), and are resolved by `src/lib/seo-title.ts`, which strips any
+hand-written brand tail and adds ` · <brand>` only when the title still fits in
+60 characters. Cross-links between pages are data too: `src/content/related.ts`
+holds topic clusters per brand and `src/components/related-reading.tsx` renders
+a "Keep reading" block on every blog post and every /for, /vs, /guide and /in
+page. The footer's popular-pages row is per brand in
+`src/content/footer-links.ts`. `tests/related-links.test.ts` fails if a cluster
+names a missing page, a page has fewer than three related pages, a footer link
+would 404 on its brand, or a title or snippet runs over budget.
+
 ## Interfaces for machines
 
 Adding this to an agent workflow is two commands:

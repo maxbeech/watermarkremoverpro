@@ -2,7 +2,8 @@ import Link from 'next/link'
 import { SiteHeader } from '@/components/chrome/site-header'
 import { Logo } from '@/components/brand/logo'
 import { FeedbackButton } from '@/components/feedback/feedback-button'
-import { MIRROR_PRODUCT, SITE } from '@/lib/site'
+import { POPULAR_LINKS } from '@/content/footer-links'
+import { BRAND_ID, MIRROR_PRODUCT, SITE } from '@/lib/site'
 
 /**
  * The marketing chrome: the header every content page opens with and the
@@ -92,21 +93,11 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           </div>
 
           <div className="mt-10 flex flex-wrap gap-x-5 gap-y-2 border-t border-ink-800 pt-6 text-sm">
-            <FooterLink href="/guide/remove-chatgpt-watermark">Remove the ChatGPT watermark</FooterLink>
-            <FooterLink href="/guide/eu-ai-act-article-50">EU AI Act Article 50</FooterLink>
-            <FooterLink href="/blog/openai-chatgpt-text-watermark-eu-textgrain">
-              ChatGPT textGrain in the EU
-            </FooterLink>
-            <FooterLink href="/blog/eu-ai-act-article-50-deadline-explained">
-              Article 50: the 2026 deadline
-            </FooterLink>
-            <FooterLink href="/blog/green-list-watermarking-explained">
-              Green-list watermarking explained
-            </FooterLink>
-            <FooterLink href="/vs/originality-ai">vs Originality.ai</FooterLink>
-            <FooterLink href="/blog/turnitin-ai-detector-vs-watermarkremoverpro">vs Turnitin</FooterLink>
-            <FooterLink href="/in/english">English</FooterLink>
-            <FooterLink href="/in/german">German</FooterLink>
+            {POPULAR_LINKS[BRAND_ID].map((l) => (
+              <FooterLink key={l.href} href={l.href}>
+                {l.label}
+              </FooterLink>
+            ))}
           </div>
 
           <p className="mt-6 text-xs leading-relaxed text-ink-300">
