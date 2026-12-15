@@ -149,6 +149,7 @@ export const GRAPHS: Record<BrandId, BrandGraph> = {
         'blog:sentence-changer-when-to-rewrite-a-sentence',
         'blog:word-rewriter-preserve-your-meaning',
         'blog:ai-paraphrasing-tool-what-good-editing-looks-like',
+        'blog:ai-text-converter-what-one-pass-changes',
       ],
       writersAtWork: [
         'for:content-marketers',
