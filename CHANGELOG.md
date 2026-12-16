@@ -2,6 +2,7 @@
 
 - **Consent gate for the shared active-return tracker.** `<ActiveReturnTracker>` was mounted without `consentStorageKey`, and with no key the shared browser adapter treats every visitor as consented, so `oh_first_visit` and `oh_active_return` would have been sent without consent. It is now mounted with `CONSENT_KEY` from `src/lib/analytics-consent.ts`, the same key that gates `identify()`. Until a consent interface writes that key, the tracker records nothing.
 - **Tests.** `src/lib/active-return-consent.test.ts` pins that no consent means no events, consent gives one first visit and one return, the consent reader matches the identity boundary, and a storage failure reaches the error port without starting a new cohort.
+- **Failure capture no longer carries draft text.** Engine errors can quote their input, so `captureClientError` and the /api/v1/check failure path now send Sentry a stable `<feature>_failed: <ErrorName>` message with the original stack frames (`src/lib/error-redaction.ts`, pinned by `src/lib/error-redaction.test.ts`).
 - **Not changed.** The `oh_is_test` marker is still not sent: NeverPrompted's auth (Better Auth, `src/lib/auth.ts`) carries no test-account marker, so the user-journey table leaves its Test user dimension blank rather than guessing.
 
 ## 2026-12-11: Links and keyword sweep (WatermarkRemoverPro and NeverPrompted)

@@ -97,7 +97,7 @@ describe('POST /api/v1/check failure capture', () => {
     // The thrown message can carry document fragments, so it must not reach the caller.
     expect(JSON.stringify(body)).not.toMatch(/engine exploded/)
 
-    expect(captureServerError).toHaveBeenCalledWith(boom, {
+    expect(captureServerError).toHaveBeenCalledWith(expect.objectContaining({ name: 'Error', message: 'api_check_failed: Error' }), {
       scope: 'api_check',
       accountId: ACCOUNT,
       apiKeyId: 'key_1',
@@ -115,7 +115,7 @@ describe('POST /api/v1/check failure capture', () => {
     const res = await POST(request())
 
     expect(res.status).toBe(500)
-    expect(captureServerError).toHaveBeenCalledWith(boom, expect.objectContaining({ scope: 'api_check' }))
+    expect(captureServerError).toHaveBeenCalledWith(expect.objectContaining({ name: 'Error', message: 'api_check_failed: Error' }), expect.objectContaining({ scope: 'api_check' }))
     expect(trackEvent.mock.calls.map((c) => c[1])).toEqual(['api_check_failed'])
   })
 
@@ -126,6 +126,6 @@ describe('POST /api/v1/check failure capture', () => {
 
     expect(res.status).toBe(500)
     expect(trackEvent.mock.calls.map((c) => c[1])).toEqual(['api_check_failed'])
-    expect(captureServerError).toHaveBeenCalledWith(boom, expect.objectContaining({ scope: 'api_check' }))
+    expect(captureServerError).toHaveBeenCalledWith(expect.objectContaining({ name: 'Error', message: 'api_check_failed: Error' }), expect.objectContaining({ scope: 'api_check' }))
   })
 })

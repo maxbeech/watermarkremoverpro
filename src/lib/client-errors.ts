@@ -1,6 +1,7 @@
 'use client'
 
 import * as Sentry from '@sentry/nextjs'
+import { redactedError } from '@/lib/error-redaction'
 
 /**
  * How a browser component reports a failure it has already handled.
@@ -17,7 +18,7 @@ import * as Sentry from '@sentry/nextjs'
  */
 export function captureClientError(err: unknown, feature: string): void {
   try {
-    Sentry.captureException(err instanceof Error ? err : new Error(String(err)), { tags: { feature } })
+    Sentry.captureException(redactedError(err, feature), { tags: { feature } })
   } catch {
     // Reporting an error must not become an error.
   }

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { captureServerError, flushSentry } from '@/lib/observability'
+import { redactedError } from '@/lib/error-redaction'
 import { z } from 'zod'
 import { verifyApiKey } from '@/lib/api-keys'
 import { databaseConfigured } from '@/lib/db'
@@ -145,7 +146,7 @@ export async function POST(request: Request) {
     // A handled failure, not a bare 500. Without this an engine or ledger
     // exception left the caller with no reply body, and the operator with no
     // issue to watch. The event lets the API funnel count it as a failed check.
-    captureServerError(err, { scope: 'api_check', accountId: key.accountId, apiKeyId: key.id })
+    captureServerError(redactedError(err, 'api_check'), { scope: 'api_check', accountId: key.accountId, apiKeyId: key.id })
     await flushSentry()
     await trackEvent(await apiAnalytics(), 'api_check_failed', { plan: key.plan, reason: 'exception' })
     return NextResponse.json(
