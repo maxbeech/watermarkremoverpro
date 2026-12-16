@@ -72,6 +72,25 @@ const mergedBlogRedirects = isWatermarkRemoverPro
       ]
     : []
 
+/**
+ * WatermarkRemoverPro-only pages that Google still has from the shared repo era
+ * and that the NeverPrompted build does not have. Each answers 301 to the
+ * closest live NeverPrompted page instead of a 404.
+ */
+const isNeverPrompted = (process.env.NEXT_PUBLIC_BRAND?.trim() || 'watermarkremoverpro') === 'neverprompted'
+const neverPromptedLegacyRedirects = isNeverPrompted
+  ? [
+      ['/blog/green-list-watermarking-explained', '/guide/does-chatgpt-watermark-its-text'],
+      ['/blog/eu-ai-act-article-50-deadline-explained', '/blog/chatgpt-hidden-watermark-europe-your-writing'],
+      ['/blog/openai-chatgpt-text-watermark-eu-textgrain', '/guide/what-is-textgrain'],
+      ['/blog/turnitin-ai-detector-vs-watermarkremoverpro', '/guide/turnitin-ai-humaniser-guide'],
+      ['/vs/turnitin-ai-detector', '/guide/turnitin-ai-humaniser-guide'],
+      ['/vs/originality-ai', '/vs'],
+      ['/guide/what-is-an-ai-watermark', '/guide/does-chatgpt-watermark-its-text'],
+      ['/guide/remove-chatgpt-watermark', '/guide/how-to-remove-chatgpt-watermark-from-text'],
+    ].map(([source, destination]) => ({ source, destination, statusCode: 301 }))
+  : []
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
@@ -114,7 +133,7 @@ const nextConfig: NextConfig = {
           },
         ]
       : []
-    return [...apexRedirects, ...mergedBlogRedirects]
+    return [...apexRedirects, ...mergedBlogRedirects, ...neverPromptedLegacyRedirects]
   },
 }
 
