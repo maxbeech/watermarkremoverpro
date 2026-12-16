@@ -33,3 +33,14 @@ describe('redactedError', () => {
     expect(safe.message).toBe('check_failed: Error')
   })
 })
+
+describe('redactedError with a multi-line message', () => {
+  it('drops every non-frame line of the message, so text on later lines never reaches Sentry', () => {
+    const draft = 'Line one of the draft\nthe second line quotes the secret plan'
+    const original = new Error(draft)
+    const safe = redactedError(original, 'check')
+    expect(safe.stack ?? '').not.toContain('secret plan')
+    expect(safe.stack ?? '').not.toContain('Line one')
+    expect(safe.message).toBe('check_failed: Error')
+  })
+})

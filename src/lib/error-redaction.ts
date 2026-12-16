@@ -1,3 +1,6 @@
+// A stack frame line: V8 "    at fn (file:1:2)" or Gecko/WebKit "fn@url:line:col".
+const FRAME_LINE = /^\s+at\s|^[^\s@]*@\S+:\d+(:\d+)?$/
+
 /**
  * Reduce a caught error to what Sentry may hold about a document.
  *
@@ -14,10 +17,11 @@ export function redactedError(err: unknown, feature: string): Error {
     : 'Error'
   const safe = new Error(`${feature}_failed: ${name}`)
   safe.name = name
-  // The first stack line repeats the original message, so it is replaced; the frames below it are kept.
-  if (typeof original.stack === 'string') {
-    const frames = original.stack.split('\n').slice(1).join('\n')
-    safe.stack = frames ? `${name}: ${safe.message}\n${frames}` : `${name}: ${safe.message}`
+  // Keep only frame lines: a multi-line message puts its text above the frames, so
+  // anything that is not a frame (V8 "    at ...", Gecko/WebKit "fn@url:line:col") is dropped.
+  if (typeof original.stack === "string") {
+    const frames = original.stack.split("\n").filter((line) => FRAME_LINE.test(line))
+    safe.stack = [`${name}: ${safe.message}`, ...frames].join("\n")
   }
   return safe
 }
