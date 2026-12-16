@@ -1,3 +1,9 @@
+## 2026-12-16: Active-return tracker respects the analytics consent key (NeverPrompted)
+
+- **Consent gate for the shared active-return tracker.** `<ActiveReturnTracker>` was mounted without `consentStorageKey`, and with no key the shared browser adapter treats every visitor as consented, so `oh_first_visit` and `oh_active_return` would have been sent without consent. It is now mounted with `CONSENT_KEY` from `src/lib/analytics-consent.ts`, the same key that gates `identify()`. Until a consent interface writes that key, the tracker records nothing.
+- **Tests.** `src/lib/active-return-consent.test.ts` pins that no consent means no events, consent gives one first visit and one return, the consent reader matches the identity boundary, and a storage failure reaches the error port without starting a new cohort.
+- **Not changed.** The `oh_is_test` marker is still not sent: NeverPrompted's auth (Better Auth, `src/lib/auth.ts`) carries no test-account marker, so the user-journey table leaves its Test user dimension blank rather than guessing.
+
 ## 2026-12-11: Links and keyword sweep (WatermarkRemoverPro and NeverPrompted)
 
 Driven by 90 days of Search Console data to 2026-12-10 for both domains. No page was removed, redirected or noindexed.
@@ -77,6 +83,14 @@ Acted on the verdicts from the weekly Search Console scoring (90-day window).
 ## 2026-10-25: Wallet-extension errors out of Sentry (NeverPrompted)
 
 - A visitor's MetaMask extension threw "Failed to connect to MetaMask" from its injected `scripts/inpage.js`, which was reported as an error on the home page (NEVERPROMPTED_WEB-2). Those messages and extension script URLs are now ignored by the browser Sentry init (now `src/lib/sentry-client-noise.ts`, shared across products). Nothing in our code ran.
+## 2026-10-19: Journey instrumentation (WatermarkRemoverPro)
+
+- **Shared analytics rolled out.** `openhelm-analytics.tsx`, `openhelm-analytics-mp.ts` and their test are re-installed from the canonical `_services/openhelm-analytics`. The product copy was behind: it had no `oh_is_test` marker and no `user_properties` on Measurement Protocol events.
+- **Consent gate.** `oh_user_ref` and `oh_plan` are attached only for a visitor with `wrp_analytics_consent=granted` (`src/lib/analytics-consent.ts`). No consent interface exists in this product, so nothing is attached yet. Page views and journey events are unchanged.
+- **Identity lookup.** `lookupIdentity` distinguishes signed in, signed out and unreachable. A signed-out visitor is labelled `plan: anonymous` with no ref; an unreachable server sets nothing. The purchase check now re-sets the plan on each lookup, so `paid` is applied straight after a confirmed payment.
+- **Failure capture.** Thrown requests in sign-in, sign-up, Pro checkout, API key create and revoke no longer leave the control busy. Each reports to Sentry under its step (`src/lib/client-errors.ts`) and emits its `_failed` event with `reason: exception`. An unconfirmed purchase after the Stripe return is a Sentry warning as well as `purchase_unconfirmed`. A failed check is reported to Sentry.
+- **Test-user marker.** Not sent. This product's auth (Better Auth on the app's own `accounts` table) cannot carry an `is_test` marker, so `oh_is_test` stays unset for every visitor.
+- **Tests.** `analytics-identity-client.test.ts`, `journey-actions.test.ts`, `analytics-user-properties.test.ts` and `client-errors.test.ts`; `checkout-return-tracker.test.ts` is extended for the new lookup and the Sentry warning.
 
 ## 2026-10-19: Home page publisher and site structured data (WatermarkRemoverPro)
 

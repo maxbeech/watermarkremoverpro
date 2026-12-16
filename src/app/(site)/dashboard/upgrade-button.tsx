@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { buttonClass } from '@/components/brand/ui'
 import { track } from '@/lib/openhelm-analytics'
 import { EVENTS } from '@/lib/analytics-events'
+import { requestProCheckout } from '@/lib/journey-actions'
 
 export function UpgradeButton({ billingLive }: { billingLive: boolean }) {
   const [error, setError] = useState<string | null>(null)
@@ -21,16 +22,15 @@ export function UpgradeButton({ billingLive }: { billingLive: boolean }) {
     setBusy(true)
     setError(null)
     track(EVENTS.upgradeClicked)
-    const res = await fetch('/api/billing/checkout', { method: 'POST' })
-    const body = await res.json().catch(() => null)
-    if (!res.ok || !body?.url) {
-      setError(body?.message ?? `Checkout could not be started (${res.status}).`)
-      track(EVENTS.checkoutFailed, { status: res.status })
+    // requestProCheckout catches a thrown request too, so the button is never
+    // left busy with no message and no failure event.
+    const outcome = await requestProCheckout()
+    if (!outcome.ok) {
+      setError(outcome.message)
       setBusy(false)
       return
     }
-    track(EVENTS.checkoutStarted)
-    window.location.href = body.url
+    window.location.href = outcome.url
   }
 
   return (

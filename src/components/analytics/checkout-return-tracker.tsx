@@ -4,7 +4,8 @@ import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { track } from '@/lib/openhelm-analytics'
 import { EVENTS, purchaseParams } from '@/lib/analytics-events'
-import { refreshIdentity } from '@/lib/analytics-identity-client'
+import { applyIdentity, lookupIdentity } from '@/lib/analytics-identity-client'
+import { captureClientMessage } from '@/lib/client-errors'
 import { PLANS } from '@/lib/site'
 
 const POLL_MS = 2000
@@ -42,8 +43,11 @@ export function CheckoutReturnTracker() {
 
     const check = async () => {
       if (cancelled || alreadySent()) return
-      const identity = await refreshIdentity()
+      const lookup = await lookupIdentity()
       if (cancelled) return
+      // Re-sets oh_plan straight after the server reports the plan (consent-gated).
+      applyIdentity(lookup)
+      const identity = lookup.kind === 'signed-in' ? lookup.identity : null
       if (identity?.plan === 'paid') {
         markSent()
         track(EVENTS.purchase, purchaseParams(PLANS.pro))
@@ -52,7 +56,11 @@ export function CheckoutReturnTracker() {
       }
       polls += 1
       if (polls >= MAX_POLLS) {
+        // The customer paid (Stripe sent them back) but the webhook has not
+        // moved the plan. That is the case support needs to see, so it is
+        // reported as well as counted in the funnel.
         track(EVENTS.purchaseUnconfirmed)
+        captureClientMessage('Pro plan not confirmed after checkout return', 'checkout_return')
         return
       }
       timer = setTimeout(check, POLL_MS)

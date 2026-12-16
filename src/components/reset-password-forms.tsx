@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { createAuthClient } from 'better-auth/react'
 import { buttonClass } from '@/components/brand/ui'
 import { track } from '@/lib/openhelm-analytics'
+import { runResetStep } from '@/lib/reset-password-actions'
 
 const client = createAuthClient()
 
@@ -42,12 +43,18 @@ export function ForgotPasswordForm() {
     setError(null)
     track('password_reset_requested')
 
-    const result = await client.requestPasswordReset({ email, redirectTo: '/reset-password' })
+    const outcome = await runResetStep(
+      () => client.requestPasswordReset({ email, redirectTo: '/reset-password' }),
+      {
+        failedEvent: 'password_reset_failed',
+        feature: 'password_reset_request',
+        fallback: 'Could not send the reset email.',
+      },
+    )
 
     setBusy(false)
-    if (result.error) {
-      setError(result.error.message ?? 'Could not send the reset email.')
-      track('password_reset_failed')
+    if (!outcome.ok) {
+      setError(outcome.message)
       return
     }
     // The response looks the same whether or not the address has an account.
@@ -102,12 +109,18 @@ export function ResetPasswordForm({ token }: { token: string | null }) {
     setBusy(true)
     setError(null)
 
-    const result = await client.resetPassword({ newPassword: password, token })
+    const outcome = await runResetStep(
+      () => client.resetPassword({ newPassword: password, token }),
+      {
+        failedEvent: 'password_reset_completion_failed',
+        feature: 'password_reset_complete',
+        fallback: 'Could not reset the password. The link may have expired.',
+      },
+    )
 
     setBusy(false)
-    if (result.error) {
-      setError(result.error.message ?? 'Could not reset the password. The link may have expired.')
-      track('password_reset_completion_failed')
+    if (!outcome.ok) {
+      setError(outcome.message)
       return
     }
     track('password_reset_succeeded')

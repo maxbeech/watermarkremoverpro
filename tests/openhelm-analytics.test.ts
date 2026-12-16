@@ -145,3 +145,16 @@ describe("user reference", () => {
     await expect(userRefFor(" ")).rejects.toThrow(/non-empty/);
   });
 });
+
+describe("user properties on server-side events", () => {
+  it("attaches user_properties to the Measurement Protocol body, dropping empties", async () => {
+    const f = vi.fn().mockResolvedValue({ ok: true, status: 204 });
+    await sendEvents(
+      { ...CONFIG, userProperties: { oh_user_ref: "12b9377cbe7e5c94", oh_plan: "paid", oh_is_test: undefined } },
+      [{ name: "purchase" }],
+      f as unknown as typeof fetch,
+    );
+    const body = JSON.parse((f.mock.calls[0][1] as { body: string }).body);
+    expect(body.user_properties).toEqual({ oh_user_ref: { value: "12b9377cbe7e5c94" }, oh_plan: { value: "paid" } });
+  });
+});

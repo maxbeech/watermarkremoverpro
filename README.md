@@ -347,6 +347,15 @@ being deployed (see `.env.example`); `next.config.ts` picks the project from
 `NEXT_PUBLIC_BRAND`. Without a DSN nothing is sent, production logs a warning
 and the feedback control falls back to an email address.
 
+**Journey analytics.** Each step of the acquisition and upgrade journeys sends a
+GA4 event through `src/lib/openhelm-analytics.tsx` (browser) or
+`src/lib/openhelm-analytics-mp.ts` (server). Handled failures in those steps,
+such as a thrown sign-in, checkout or key request, are reported to Sentry by
+feature name through `src/lib/client-errors.ts`. The `oh_user_ref` and `oh_plan`
+user properties are only sent to a visitor who has consented
+(`src/lib/analytics-consent.ts`); no consent interface ships yet, so they are
+not sent to anyone until one does.
+
 This is a product whose promise is that a document never leaves the browser, so
 the scrubber is strict. `src/lib/scrub.ts` is the single scrubber for events,
 logs, breadcrumbs and transactions: it redacts emails, phone numbers, tokens,

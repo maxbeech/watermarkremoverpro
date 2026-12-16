@@ -6,6 +6,7 @@ import { buttonClass } from '@/components/brand/ui'
 import { track } from '@/lib/openhelm-analytics'
 import { EVENTS } from '@/lib/analytics-events'
 import { markSignedIn, markSignedOut } from '@/lib/analytics-identity-client'
+import { submitAuth } from '@/lib/journey-actions'
 
 const client = createAuthClient()
 
@@ -14,7 +15,8 @@ const client = createAuthClient()
  *
  * Errors are shown as the server described them. "Something went wrong" on an
  * auth form is how people end up locked out with no idea whether they typed the
- * wrong password or the service is down.
+ * wrong password or the service is down. A thrown request (offline, server
+ * unreachable) is caught in submitAuth so the form is never left busy.
  */
 export function AuthForm({ mode }: { mode: 'signin' | 'signup' }) {
   const [email, setEmail] = useState('')
@@ -29,22 +31,17 @@ export function AuthForm({ mode }: { mode: 'signin' | 'signup' }) {
     setError(null)
     track(mode === 'signup' ? EVENTS.signUpStarted : EVENTS.loginStarted)
 
-    const result =
+    const outcome = await submitAuth(mode, () =>
       mode === 'signup'
-        ? await client.signUp.email({ email, password, name: name || email.split('@')[0] })
-        : await client.signIn.email({ email, password })
+        ? client.signUp.email({ email, password, name: name || email.split('@')[0] })
+        : client.signIn.email({ email, password }),
+    )
 
-    if (result.error) {
-      setError(result.error.message ?? `Sign ${mode === 'signup' ? 'up' : 'in'} failed.`)
+    if (!outcome.ok) {
+      setError(outcome.message)
       setBusy(false)
-      // No error message/reason in the params: Better Auth's message can echo
-      // back user input (e.g. "user already exists" ties to the email typed).
-      track(mode === 'signup' ? EVENTS.signUpFailed : EVENTS.loginFailed)
       return
     }
-    // GA's recommended sign_up / login. The identity is attached on the next
-    // page, once the session cookie exists for the server to read.
-    track(mode === 'signup' ? EVENTS.signUp : EVENTS.login, { method: 'email' })
     markSignedIn()
     window.location.href = '/dashboard'
   }

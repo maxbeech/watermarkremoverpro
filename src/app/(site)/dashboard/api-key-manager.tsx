@@ -4,6 +4,7 @@ import { useState } from 'react'
 import type { ApiKeyRecord } from '@/lib/api-keys'
 import { buttonClass } from '@/components/brand/ui'
 import { track } from '@/lib/openhelm-analytics'
+import { captureClientError } from '@/lib/client-errors'
 
 /**
  * API key management.
@@ -22,11 +23,21 @@ export function ApiKeyManager({ initialKeys, pro }: { initialKeys: ApiKeyRecord[
   const create = async () => {
     setBusy(true)
     setError(null)
-    const res = await fetch('/api/v1/keys', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ label: label || 'Untitled key' }),
-    })
+    let res: Response
+    try {
+      res = await fetch('/api/v1/keys', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ label: label || 'Untitled key' }),
+      })
+    } catch (err) {
+      // A thrown request would otherwise leave the button busy with no message.
+      captureClientError(err, 'api_key_create')
+      track('api_key_create_failed', { reason: 'exception' })
+      setError('The key could not be created. Check your connection and try again.')
+      setBusy(false)
+      return
+    }
     const body = await res.json().catch(() => null)
     if (!res.ok) {
       setError(body?.message ?? `Could not create a key (${res.status}).`)
@@ -42,7 +53,15 @@ export function ApiKeyManager({ initialKeys, pro }: { initialKeys: ApiKeyRecord[
   }
 
   const revoke = async (id: string) => {
-    const res = await fetch(`/api/v1/keys?id=${encodeURIComponent(id)}`, { method: 'DELETE' })
+    let res: Response
+    try {
+      res = await fetch(`/api/v1/keys?id=${encodeURIComponent(id)}`, { method: 'DELETE' })
+    } catch (err) {
+      captureClientError(err, 'api_key_revoke')
+      track('api_key_revoke_failed', { reason: 'exception' })
+      setError('That key could not be revoked. Check your connection and try again.')
+      return
+    }
     if (res.ok) {
       track('api_key_revoked')
       setKeys((prev) => prev.map((k) => (k.id === id ? { ...k, revokedAt: new Date().toISOString() } : k)))

@@ -26,6 +26,10 @@ export const runtime = 'nodejs'
  * instead via the MCP server's reduce_ai_evidence tool and the published
  * local package/CLI, both of which run in the caller's own process. See
  * docs/REWRITE_PHILOSOPHY.md.
+ *
+ * Analytics: `api_paywall_hit`, `api_check_completed` and `api_check_failed` go
+ * to GA through the Measurement Protocol, keyed by the hashed account ref. No
+ * user properties are attached because an API call carries no browser consent.
  */
 
 const BodySchema = z.object({
@@ -93,56 +97,69 @@ export async function POST(request: Request) {
   }
 
   const words = countWords(parsed.data.text)
-  const allowance = await checkAllowance(key.accountId, key.plan, words)
-  if (!allowance.allowed) {
-    // The API-caller equivalent of a browser visitor hitting a paywall. It is
-    // only way to see this journey at all, since an API integration has no
-    // browser to fire a client-side event from.
-    // Awaited, not fire-and-forget: a serverless runtime can freeze
-    // as soon as the response is sent, so an un-awaited fetch here has no
-    // guarantee of completing. sendEvents/trackEvent never throw, so this
-    // adds no new failure mode to the response.
-    await trackEvent(
-      { ...configFromEnv(), clientId: await userRefFor(key.accountId), surface: 'server' },
-      'api_paywall_hit',
-      { plan: allowance.plan },
-    )
+  const apiAnalytics = async () => ({ ...configFromEnv(), clientId: await userRefFor(key.accountId), surface: 'server' as const })
+
+  let units: number
+  let result: Awaited<ReturnType<typeof analyzeOnServer>>
+  try {
+    const allowance = await checkAllowance(key.accountId, key.plan, words)
+    if (!allowance.allowed) {
+      // The API-caller equivalent of a browser visitor hitting a paywall. It is
+      // only way to see this journey at all, since an API integration has no
+      // browser to fire a client-side event from.
+      // Awaited, not fire-and-forget: a serverless runtime can freeze
+      // as soon as the response is sent, so an un-awaited fetch here has no
+      // guarantee of completing. sendEvents/trackEvent never throw, so this
+      // adds no new failure mode to the response.
+      await trackEvent(await apiAnalytics(), 'api_paywall_hit', { plan: allowance.plan })
+      return NextResponse.json(
+        {
+          error: 'allowance_exceeded',
+          message: allowance.reason,
+          plan: allowance.plan,
+          wordCap: allowance.wordCap,
+          checksThisMonth: allowance.checksThisMonth,
+          checksPerMonth: allowance.checksPerMonth,
+        },
+        { status: 402 },
+      )
+    }
+
+    result = await analyzeOnServer(parsed.data.text, {
+      language: parsed.data.language,
+      granularity: parsed.data.granularity,
+      fdr: parsed.data.fdr,
+    })
+
+    // Metered on words submitted, whether or not a statistic could be computed,
+    // a document too short to score still costs a call. That is stated in the
+    // pricing document rather than being a surprise on an invoice.
+    units = await recordUsage({
+      accountId: key.accountId,
+      apiKeyId: key.id,
+      surface: 'api',
+      words,
+      documentHash: result.documentHash,
+    })
+  } catch (err) {
+    // A handled failure, not a bare 500. Without this an engine or ledger
+    // exception left the caller with no reply body, and the operator with no
+    // issue to watch. The event lets the API funnel count it as a failed check.
+    captureServerError(err, { scope: 'api_check', accountId: key.accountId, apiKeyId: key.id })
+    await flushSentry()
+    await trackEvent(await apiAnalytics(), 'api_check_failed', { plan: key.plan, reason: 'exception' })
     return NextResponse.json(
       {
-        error: 'allowance_exceeded',
-        message: allowance.reason,
-        plan: allowance.plan,
-        wordCap: allowance.wordCap,
-        checksThisMonth: allowance.checksThisMonth,
-        checksPerMonth: allowance.checksPerMonth,
+        error: 'check_failed',
+        message: 'The check could not be completed. Try the request again.',
+        documentation: '/docs/api',
       },
-      { status: 402 },
+      { status: 500 },
     )
   }
 
-  const result = await analyzeOnServer(parsed.data.text, {
-    language: parsed.data.language,
-    granularity: parsed.data.granularity,
-    fdr: parsed.data.fdr,
-  })
-
-  // Metered on words submitted, whether or not a statistic could be computed,
-  // a document too short to score still costs a call. That is stated in the
-  // pricing document rather than being a surprise on an invoice.
-  const units = await recordUsage({
-    accountId: key.accountId,
-    apiKeyId: key.id,
-    surface: 'api',
-    words,
-    documentHash: result.documentHash,
-  })
-
   // Awaited for the same reason as the paywall event above.
-  await trackEvent(
-    { ...configFromEnv(), clientId: await userRefFor(key.accountId), surface: 'server' },
-    'api_check_completed',
-    { plan: key.plan, billable_units: units },
-  )
+  await trackEvent(await apiAnalytics(), 'api_check_completed', { plan: key.plan, billable_units: units })
 
   return NextResponse.json(
     {

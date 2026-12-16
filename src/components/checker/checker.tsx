@@ -11,6 +11,7 @@ import { DocumentInput } from '@/components/workspace/document-input'
 import { useMlClassifier } from '@/components/workspace/use-ml-classifier'
 import { track } from '@/lib/openhelm-analytics'
 import { recordCompletedCheck } from '@/lib/analytics-check'
+import { captureClientError } from '@/lib/client-errors'
 import { ResultView } from './result-view'
 
 /**
@@ -74,6 +75,7 @@ export function Checker({ wordCap = PLANS.anonymous.wordCap }: { wordCap?: numbe
       // Surface the real failure. A check that silently produced nothing would
       // be indistinguishable from a check that found nothing.
       track('check_failed', { language })
+      captureClientError(err, 'check')
       setPhase({ kind: 'error', message: (err as Error).message })
     }
   }, [text, language, ml.run, ml.reset])
