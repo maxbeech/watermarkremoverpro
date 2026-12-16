@@ -133,7 +133,6 @@ export const GRAPHS: Record<BrandId, BrandGraph> = {
   neverprompted: {
     clusters: {
       chatgptWatermark: [
-        'guide:does-chatgpt-watermark-its-text',
         'guide:what-is-textgrain',
         'guide:how-to-remove-chatgpt-watermark-from-text',
         'blog:chatgpt-hidden-watermark-europe-your-writing',
@@ -145,10 +144,9 @@ export const GRAPHS: Record<BrandId, BrandGraph> = {
         'guide:ai-tells-that-give-away-generated-text',
         'guide:how-to-make-ai-text-sound-human',
         'blog:how-to-make-ai-text-sound-human',
-        'blog:ai-to-human-text-what-to-change-first',
         'blog:sentence-changer-when-to-rewrite-a-sentence',
         'blog:word-rewriter-preserve-your-meaning',
-        'blog:ai-paraphrasing-tool-what-good-editing-looks-like',
+        'blog:ai-humanizer-tools-compared-2026',
         'blog:ai-text-converter-what-one-pass-changes',
       ],
       writersAtWork: [
@@ -208,7 +206,6 @@ export const GRAPHS: Record<BrandId, BrandGraph> = {
       ],
     },
     lift: [
-      'guide:does-chatgpt-watermark-its-text',
       'guide:how-to-remove-chatgpt-watermark-from-text',
       'guide:what-is-textgrain',
       'guide:does-my-writing-sound-like-ai',

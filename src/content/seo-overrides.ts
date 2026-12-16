@@ -168,14 +168,6 @@ export const SEO_OVERRIDES: Record<BrandId, Record<string, SeoOverride>> = {
       description:
         'Make AI text sound like you: restore your own examples and order of thought, then check rhythm, evidence and point of view. A short, reversible first pass.',
     },
-    'blog/ai-to-human-text-what-to-change-first': {
-      description:
-        'Turning AI text into your own is not a button press. What to change first: your details, priorities and boundaries, then rhythm and evidence.',
-    },
-    'blog/ai-paraphrasing-tool-what-good-editing-looks-like': {
-      description:
-        'A paraphrasing tool earns its place when it preserves meaning and gives you options, not when it blurs a sentence into vagueness. What good editing looks like.',
-    },
     'blog/sentence-changer-when-to-rewrite-a-sentence': {
       description:
         'The best reason to change a sentence is that the reader cannot tell what you mean on the first pass. When to rewrite one, and when to leave it alone.',
@@ -305,11 +297,6 @@ export const SEO_OVERRIDES: Record<BrandId, Record<string, SeoOverride>> = {
       title: 'Turnitin AI Humaniser: The Honest Guide',
       description:
         'Two questions: does your writing register as AI to Turnitin, and is what you did permitted by your school’s policy. A humaniser only ever answers the first.',
-    },
-    'guide/does-chatgpt-watermark-its-text': {
-      title: 'Does ChatGPT Watermark Its Text? The EU Change Explained',
-      description:
-        'Short, direct answers: where ChatGPT adds an invisible watermark, who can see it, whether it identifies you, and what rewriting does. Updated for October 2026.',
     },
     'guide/what-is-textgrain': {
       title: 'What Is textGrain? ChatGPT’s Hidden Watermark Explained',

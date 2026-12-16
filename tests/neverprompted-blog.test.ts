@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { BLOG_POSTS } from '@/content/neverprompted/blog-posts'
 
 /**
- * The launch calendar is the fifteen posts dated in the first launch week. Later
+ * The launch calendar is the thirteen posts dated in the first launch week (two
+ * launch posts were merged into the humanizer review on 2026-12-16; see CHANGELOG.md). Later
  * posts are appended to the same list, so the launch assertions filter on that
  * window rather than counting the whole list, and every post, launch or later,
  * must meet the same SEO contract.
@@ -14,10 +15,10 @@ const launchPosts = BLOG_POSTS.filter(
 )
 
 describe('NeverPrompted launch blog calendar', () => {
-  it('ships fifteen distinct launch posts across the three editorial categories', () => {
-    expect(launchPosts).toHaveLength(15)
-    expect(new Set(launchPosts.map((post) => post.slug)).size).toBe(15)
-    expect(new Set(launchPosts.map((post) => post.primaryKeyword)).size).toBe(15)
+  it('ships thirteen distinct launch posts across the three editorial categories', () => {
+    expect(launchPosts).toHaveLength(13)
+    expect(new Set(launchPosts.map((post) => post.slug)).size).toBe(13)
+    expect(new Set(launchPosts.map((post) => post.primaryKeyword)).size).toBe(13)
     expect(new Set(BLOG_POSTS.map((post) => post.category))).toEqual(
       new Set(['Academy', 'News', 'Reviews'])
     )

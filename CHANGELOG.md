@@ -1,3 +1,10 @@
+## 2026-12-16: NeverPrompted content lifecycle pass (consolidate, refresh)
+
+- **Consolidated three NeverPrompted pages into their stronger survivors.** The ChatGPT watermark guide (`/guide/does-chatgpt-watermark-its-text`) now lives in `/guide/what-is-textgrain`, which absorbed its editing routine, identity answer and free-detector answer. Two low-impression humanizer posts (`/blog/ai-paraphrasing-tool-what-good-editing-looks-like`, `/blog/ai-to-human-text-what-to-change-first`) now live in `/blog/ai-humanizer-tools-compared-2026`, which gained a paraphrasing and first-edit section.
+- **301s, no chains.** Each merged URL answers 301 straight to its survivor in `next.config.ts`. The two older legacy rules that pointed at the watermark guide now point at the TextGrain guide.
+- **Refreshed the Google AI-content post** (`/blog/does-google-penalize-ai-written-content`) with a section quoting Google's current generative-AI guidance (developers.google.com/search/docs/fundamentals/using-gen-ai-content): scaled content abuse, factchecking, and disclosing how content was created.
+- **Tests.** `tests/neverprompted-consolidation.test.ts` pins the merges: no live loser slugs, no internal links to losers, the absorbed sections and FAQs, and 301s to the survivors.
+
 ## 2026-12-16: Active-return tracker respects the analytics consent key (NeverPrompted)
 
 - **Consent gate for the shared active-return tracker.** `<ActiveReturnTracker>` was mounted without `consentStorageKey`, and with no key the shared browser adapter treats every visitor as consented, so `oh_first_visit` and `oh_active_return` would have been sent without consent. It is now mounted with `CONSENT_KEY` from `src/lib/analytics-consent.ts`, the same key that gates `identify()`. Until a consent interface writes that key, the tracker records nothing.

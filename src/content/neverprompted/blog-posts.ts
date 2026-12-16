@@ -252,6 +252,15 @@ const LAUNCH_POSTS: BlogPost[] = [
           "None of that means NeverPrompted can promise more than any other tool here about defeating an undisclosed vendor’s detector or watermark. It can’t, and says so plainly on its own limits page. What it can promise is where your document goes while you’re working, and that promise costs nothing to verify yourself.",
         ],
       },
+      {
+        id: "paraphrasing-and-the-first-edit",
+        heading: "Paraphrasing Tools and the First Edit",
+        body: [
+          "A paraphrasing tool earns its place when it keeps the meaning and gives you options, not when it blurs a sentence into vagueness. Before you consider any alternative, write down the single fact the original sentence must keep. If a rewrite drops that fact, reject the rewrite, whatever else it does.",
+          "The most useful first edit is the same for almost any humanizer output: mark every sentence that could appear in almost any company blog, then replace the strongest one with a detail only you can supply, such as a number, a name, a mistake you made or a decision you had to justify.",
+          "Judge each change by whether it adds information or only changes words. The US Federal Trade Commission’s guidance on AI claims is a fair test here: say what a system does, and do not imply more than you can substantiate.",
+        ],
+      },
     ],
     quote: {
       quote:
@@ -390,6 +399,16 @@ const LAUNCH_POSTS: BlogPost[] = [
           "Rewriting a draft to sound less like a model wrote it, cutting the stock transitions, varying the sentence rhythm, dropping the em dashes, is a genuinely useful editing pass. It makes the writing sound like a specific person, which readers notice and respond to. It isn’t, on its own, an SEO fix, because Google’s stated concern isn’t the surface-level phrasing.",
           "The more durable fix sits underneath the phrasing: add the detail only you have, check the facts a model stated with more confidence than it earned, and make sure the piece says something a reader couldn’t get from whichever page currently ranks first for the same query. That’s harder than a rewrite pass, and it’s also the thing Google’s own guidance actually rewards.",
           "Both things are worth doing, and they’re not the same job. One makes a draft sound like you. The other makes it worth a reader’s time. Google’s guidance, read carefully, has always been about the second one.",
+        ],
+      },
+      {
+        id: "what-googles-guidance-asks-before-you-publish",
+        heading: "What Google’s Guidance Asks for Before You Publish",
+        body: [
+          "Google’s own guidance on generative AI content (developers.google.com/search/docs/fundamentals/using-gen-ai-content) says AI-generated content is not inherently against its guidelines. It warns that using generative AI to produce many pages without adding value for users may violate its spam policy on scaled content abuse, and that AI-assisted content should meet the same Search Essentials and spam policies as anything else.",
+          "The same page says generative AI can be useful for researching a topic and adding structure to original content, but that its outputs may contain inaccuracies, so it is critical to fact-check and review AI-generated content for accuracy and trustworthiness before publishing.",
+          "It also suggests that, where content is generated automatically, you consider adding information on how the content was created. For a draft you have edited yourself, that can be one honest sentence about your process, which is more useful to a reader than leaving them to guess.",
+          "A practical check before you publish: confirm every factual claim against a primary source, add at least one detail only you could supply, and ask whether the page would still be worth reading if it were the only result for its query.",
         ],
       },
     ],
@@ -699,7 +718,7 @@ const LAUNCH_POSTS: BlogPost[] = [
       },
     ],
     internalLinks: [
-      { href: "/guide/does-chatgpt-watermark-its-text", label: "Does ChatGPT watermark its text? The short answers" },
+      { href: "/guide/what-is-textgrain", label: "What is textGrain? ChatGPT’s watermark, explained" },
       { href: "/for/writers-in-the-eu", label: "NeverPrompted for writers in the EU" },
       { href: "/guide/how-to-make-ai-text-sound-human", label: "How to make AI text sound human" },
       { href: "/check", label: "Check your draft" },

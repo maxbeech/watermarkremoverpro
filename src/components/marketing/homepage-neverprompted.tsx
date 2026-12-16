@@ -175,7 +175,6 @@ export function NeverPromptedHome({
             {[
               { href: '/guide/does-my-writing-sound-like-ai', label: 'Does my writing sound like AI?', detail: 'A plain-English checklist and the limits of reading by eye.' },
               { href: '/guide/how-to-make-ai-text-sound-human', label: 'Make AI text sound human', detail: 'Concrete edits for rhythm, specificity and stock phrasing.' },
-              { href: '/guide/does-chatgpt-watermark-its-text', label: 'Does ChatGPT watermark text?', detail: 'What the EU change means, and what it does not prove.' },
               { href: '/guide/what-is-textgrain', label: 'What is textGrain?', detail: 'ChatGPT’s hidden watermark, and why changing a quarter of the words weakens it.' },
               { href: '/in/english', label: 'Writing in five languages', detail: 'Why a real language baseline matters to any result.' },
             ].map((item) => (

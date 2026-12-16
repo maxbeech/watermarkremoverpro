@@ -28,7 +28,6 @@ export const POPULAR_LINKS: Record<BrandId, FooterLinkItem[]> = {
     { href: '/in/german', label: 'German' },
   ],
   neverprompted: [
-    { href: '/guide/does-chatgpt-watermark-its-text', label: 'Does ChatGPT watermark its text?' },
     { href: '/guide/what-is-textgrain', label: 'What is textGrain?' },
     { href: '/guide/how-to-remove-chatgpt-watermark-from-text', label: 'Remove the ChatGPT watermark' },
     { href: '/guide/does-my-writing-sound-like-ai', label: 'Does my writing sound like AI?' },

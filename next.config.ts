@@ -80,13 +80,16 @@ const mergedBlogRedirects = isWatermarkRemoverPro
 const isNeverPrompted = (process.env.NEXT_PUBLIC_BRAND?.trim() || 'watermarkremoverpro') === 'neverprompted'
 const neverPromptedLegacyRedirects = isNeverPrompted
   ? [
-      ['/blog/green-list-watermarking-explained', '/guide/does-chatgpt-watermark-its-text'],
+      ['/blog/green-list-watermarking-explained', '/guide/what-is-textgrain'],
       ['/blog/eu-ai-act-article-50-deadline-explained', '/blog/chatgpt-hidden-watermark-europe-your-writing'],
       ['/blog/openai-chatgpt-text-watermark-eu-textgrain', '/guide/what-is-textgrain'],
       ['/blog/turnitin-ai-detector-vs-watermarkremoverpro', '/guide/turnitin-ai-humaniser-guide'],
       ['/vs/turnitin-ai-detector', '/guide/turnitin-ai-humaniser-guide'],
       ['/vs/originality-ai', '/vs'],
-      ['/guide/what-is-an-ai-watermark', '/guide/does-chatgpt-watermark-its-text'],
+      ['/guide/what-is-an-ai-watermark', '/guide/what-is-textgrain'],
+      ['/guide/does-chatgpt-watermark-its-text', '/guide/what-is-textgrain'],
+      ['/blog/ai-paraphrasing-tool-what-good-editing-looks-like', '/blog/ai-humanizer-tools-compared-2026'],
+      ['/blog/ai-to-human-text-what-to-change-first', '/blog/ai-humanizer-tools-compared-2026'],
       ['/guide/remove-chatgpt-watermark', '/guide/how-to-remove-chatgpt-watermark-from-text'],
     ].map(([source, destination]) => ({ source, destination, statusCode: 301 }))
   : []
