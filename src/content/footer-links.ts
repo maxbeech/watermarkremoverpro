@@ -36,7 +36,10 @@ export const POPULAR_LINKS: Record<BrandId, FooterLinkItem[]> = {
     { href: '/blog/ai-humanizer-tools-compared-2026', label: 'Best AI humanizers 2026' },
     { href: '/blog/does-google-penalize-ai-written-content', label: 'Does Google penalise AI content?' },
     { href: '/vs/quillbot', label: 'vs QuillBot' },
+    { href: '/vs/grammarly', label: 'vs Grammarly' },
+    { href: '/for/freelance-copywriters', label: 'For freelance copywriters' },
     { href: '/in/english', label: 'English' },
+    { href: '/in/spanish', label: 'Spanish' },
     { href: '/in/german', label: 'German' },
   ],
 }
