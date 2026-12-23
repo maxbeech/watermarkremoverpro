@@ -1,3 +1,9 @@
+## 2026-12-23: NeverPrompted content refresh pass (REFRESH verdicts)
+
+- **Refreshed the why-AI-writing post** (`/blog/why-ai-writing-sounds-like-ai`) with a sourced paragraph: Kobak et al., “Delving into ChatGPT usage in academic writing through excess vocabulary” (Science Advances, 2025), which covers over 15 million PubMed abstracts and suggests at least 13.5% of 2024 abstracts were processed with LLMs. The paper is in its external links, and the post now links to the humanizer review. The visible published date is unchanged, because the paragraph adds evidence and does not change the post's date.
+- **Added internal links to the humanizer review** (`/blog/ai-humanizer-tools-compared-2026`): the `/check` tool, the why-AI post and the how-it-works guide. Title and date are unchanged, and the competitor facts in the review were not re-verified in this pass.
+- **Tests.** `tests/neverprompted-refresh.test.ts` pins the citation, the new internal links, and that each link target exists.
+
 ## 2026-12-16: NeverPrompted content lifecycle pass (consolidate, refresh)
 
 - **Consolidated three NeverPrompted pages into their stronger survivors.** The ChatGPT watermark guide (`/guide/does-chatgpt-watermark-its-text`) now lives in `/guide/what-is-textgrain`, which absorbed its editing routine, identity answer and free-detector answer. Two low-impression humanizer posts (`/blog/ai-paraphrasing-tool-what-good-editing-looks-like`, `/blog/ai-to-human-text-what-to-change-first`) now live in `/blog/ai-humanizer-tools-compared-2026`, which gained a paraphrasing and first-edit section.

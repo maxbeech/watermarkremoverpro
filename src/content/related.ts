@@ -162,6 +162,7 @@ export const GRAPHS: Record<BrandId, BrandGraph> = {
       flaggedAsAi: [
         'guide:why-does-my-writing-get-flagged-as-ai',
         'guide:why-does-grammarly-flag-my-writing-as-ai',
+        'blog:why-does-grammarly-flag-my-writing-as-ai',
         'vs:grammarly',
         'blog:why-does-my-essay-get-flagged-as-ai',
         'blog:ai-writing-detector-results-how-to-read-them',
@@ -210,6 +211,7 @@ export const GRAPHS: Record<BrandId, BrandGraph> = {
       'guide:what-is-textgrain',
       'guide:does-my-writing-sound-like-ai',
       'guide:why-does-grammarly-flag-my-writing-as-ai',
+      'blog:why-does-grammarly-flag-my-writing-as-ai',
       'blog:ai-humanizer-tools-compared-2026',
       'blog:chatgpt-hidden-watermark-europe-your-writing',
       'blog:why-ai-writing-sounds-like-ai',

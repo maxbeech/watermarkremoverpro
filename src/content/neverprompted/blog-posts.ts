@@ -65,6 +65,7 @@ const LAUNCH_POSTS: BlogPost[] = [
           "A language model is trained to do one thing: given the words so far, predict which word comes next. It learns this by seeing an enormous amount of text and adjusting itself until its guesses match what actually followed, over and over, billions of times.",
           "That training objective has a quiet side effect. The model gets very good at picking the word that’s likely given everything it’s seen, which is close to the average, expected choice across a huge number of writers and contexts. A specific, idiosyncratic word choice is a less likely bet than a safe, common one, so safe and common is what gets rewarded.",
           "That’s why generated text leans on words like “delve”, “boasts”, “robust”, “landscape” and “tapestry” far more than any one human writer would. None of those words are wrong. They’re just the median choice, repeated at a scale no single person’s vocabulary would ever produce.",
+          "That pattern is now measurable beyond anecdote. In a 2025 Science Advances paper, Kobak and colleagues compared word frequencies across more than 15 million PubMed abstracts from 2010 to 2024 against what those years would have looked like without language models. Certain style words ran well above their expected frequency in 2024, and the authors suggest that at least 13.5% of 2024 abstracts were processed with LLMs, a share that reaches 40% in some subcorpora. The finding is about aggregate vocabulary shifts, not about any single abstract: one “delve” proves nothing, but a vocabulary shift large enough to show up across millions of documents is a real signal.",
         ],
       },
       {
@@ -151,10 +152,12 @@ const LAUNCH_POSTS: BlogPost[] = [
       { href: "/method", label: "How NeverPrompted measures these patterns" },
       { href: "/rewrite", label: "Try the rewrite tool on your own draft" },
       { href: "/pricing", label: "See NeverPrompted plans and pricing" },
+      { href: "/blog/ai-humanizer-tools-compared-2026", label: "Best AI humanizer tools in 2026, compared" },
     ],
     externalLinks: [
       { href: "https://arxiv.org/abs/1904.09751", label: "Holtzman et al., “The Curious Case of Neural Text Degeneration”" },
       { href: "https://arxiv.org/abs/1906.04043", label: "Gehrmann et al., “GLTR: Statistical Detection and Visualization of Generated Text”" },
+      { href: "https://arxiv.org/abs/2406.07016", label: "Kobak et al., “Delving into ChatGPT usage in academic writing through excess vocabulary”, Science Advances (2025)" },
     ],
     schemaType: "none",
   },
@@ -300,6 +303,9 @@ const LAUNCH_POSTS: BlogPost[] = [
       { href: "/vs/quillbot", label: "NeverPrompted vs. QuillBot" },
       { href: "/vs/undetectable-ai", label: "NeverPrompted vs. Undetectable.ai" },
       { href: "/pricing", label: "NeverPrompted plans and pricing" },
+      { href: "/check", label: "Check your own draft on your device" },
+      { href: "/blog/why-ai-writing-sounds-like-ai", label: "Why AI writing sounds like AI" },
+      { href: "/guide/neverprompted-how-it-actually-works", label: "How NeverPrompted actually works" },
     ],
     externalLinks: [
       { href: "https://www.ftc.gov/business-guidance/blog/2023/02/keep-your-ai-claims-check", label: "FTC Business Blog: “Keep your AI claims in check”" },
