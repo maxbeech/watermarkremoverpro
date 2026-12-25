@@ -17,7 +17,8 @@
  *   });
  *
  * and in `beforeSend` (shared by browser, server and edge, so it must not
- * assume a `window`): `beforeSend: dropClientNoise(scrubEvent)`.
+ * assume a `window`): `beforeSend: dropClientNoise(scrubEvent)`. Only the
+ * `beforeSend` wrap applies the rules that need the page or the browser.
  *
  * Every rule below is narrow by shape, never "anything from Chrome" or
  * "anything with no stack": a real failure of the same kind must still report.
@@ -34,12 +35,16 @@
  * - "Object Not Found Matching Id:N, MethodName:update, ParamCount:N": a
  *   native bridge injected into some WebViews and in-app browsers, rejecting
  *   a call it made to itself. It has no frame of ours.
+ * - "Invalid call to runtime.sendMessage(). Tab not found.": a browser
+ *   extension messaging a tab that has closed. No web page can call
+ *   `runtime.sendMessage`.
  */
 export const CLIENT_NOISE_IGNORE_ERRORS: RegExp[] = [
   /Failed to connect to MetaMask/,
   /MetaMask extension not found/,
   /Java object is gone/,
   /Object Not Found Matching Id:\d+, MethodName:\w+, ParamCount:\d+/,
+  /^(?:Error: )?Invalid call to runtime\.sendMessage\(\)\. Tab not found\.?$/,
 ];
 
 /** Script origins that are never ours: browser extensions and in-app webview injections. */
@@ -64,10 +69,24 @@ export type NoiseCandidate = {
 };
 
 /** The page's own state, injectable so the rules can be tested without a DOM. */
-export type PageState = { translated: boolean };
+export type PageState = { translated: boolean; userAgent?: string };
 
 const BARE_UNDEFINED_REJECTION = /^Non-Error promise rejection captured with value: undefined$/;
 const DOM_TREE_CONFLICT = /Failed to execute '(?:removeChild|insertBefore)' on 'Node'/;
+
+/**
+ * A request the visitor's connection or browser dropped: offline, mobile data,
+ * navigated away, an ad blocker. The whole message must be the browser's own
+ * wording (plus the host that Supabase's client appends), so "Failed to fetch
+ * dynamically imported module" and our own errors that mention a fetch still
+ * report. Our endpoints being down shows up in server errors and uptime checks.
+ */
+const NETWORK_DROP =
+  /^(?:TypeError: )?(?:Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?)(?: \([a-z0-9]{1,40}\.supabase\.co\))?$/;
+
+/** React's own reports of a document that something else has taken apart. */
+const DOM_EDITED_UNDER_REACT =
+  /^Cannot read properties of null \(reading 'removeChild'\)$|^React expected a <(?:body|head)> element \(document\.(?:body|head)\) to exist/;
 
 /**
  * Has the browser's page translator rewritten this document?
@@ -132,11 +151,69 @@ function isBareUndefinedRejection(event: NoiseCandidate): boolean {
   );
 }
 
-/** True when the event comes from injected software or the visitor's translator, not our code. */
+/**
+ * A global unhandled rejection with no stack whose message is one of these.
+ * Without a frame there is nothing of ours to fix, and a handled capture or a
+ * rejection that does carry a frame still reports.
+ *
+ * - "NetworkError: A network error occurred.": the browser's DOMException for a
+ *   font or resource that automation loaded by script and could not fetch.
+ */
+const STACKLESS_NETWORK_ERROR = /^NetworkError: A network error occurred\.$/;
+
+function isStacklessRejection(v: ExceptionValue): boolean {
+  return v.mechanism?.type === "auto.browser.global_handlers.onunhandledrejection" && !(v.stacktrace?.frames?.length ?? 0);
+}
+
+function isStacklessForeignRejection(event: NoiseCandidate, userAgent: string): boolean {
+  return values(event).some((v) => {
+    if (typeof v.value !== "string" || !isStacklessRejection(v)) return false;
+    if (STACKLESS_NETWORK_ERROR.test(v.value)) return true;
+    // DuckDuckGo's own page scripts reject with this; Neon Auth and our code
+    // never do, and only that browser has been seen to raise it.
+    return v.value === "invalid origin" && /DuckDuckGo|Ddg\//.test(userAgent);
+  });
+}
+
+/**
+ * HTML evaluated as a script by something that injected it: every frame is
+ * `<anonymous>` (an `eval`), and none of our pages evaluate strings. A syntax
+ * error in one of our files names that file and still reports.
+ */
+function isInjectedEvalSyntaxError(event: NoiseCandidate): boolean {
+  return values(event).some((v) => {
+    const frames = v.stacktrace?.frames ?? [];
+    return (
+      v.type === "SyntaxError" &&
+      v.mechanism?.type === "auto.browser.global_handlers.onerror" &&
+      frames.length > 0 &&
+      frames.every((f) => f.filename === "<anonymous>")
+    );
+  });
+}
+
+/** Does the browser say it is a crawler? "CUBOT" is a phone maker, not one. */
+export function isCrawler(userAgent: string): boolean {
+  return /bot\b|crawler|spider|\+https?:\/\//i.test(userAgent.replace(/cubot/gi, ""));
+}
+
+function browserUserAgent(): string {
+  return typeof window !== "undefined" && typeof navigator !== "undefined" ? navigator.userAgent : "";
+}
+
+/** True when the event comes from injected software or the visitor's own browser, not our code. */
 export function isClientNoiseEvent(event: NoiseCandidate, page: PageState = { translated: pageIsTranslated() }): boolean {
   const all = messages(event);
+  const userAgent = page.userAgent ?? browserUserAgent();
   if (all.some((m) => CLIENT_NOISE_IGNORE_ERRORS.some((p) => p.test(m)))) return true;
   if (isBareUndefinedRejection(event)) return true;
+  if (isStacklessForeignRejection(event, userAgent)) return true;
+  if (isInjectedEvalSyntaxError(event)) return true;
+  // Only in a browser: a server that cannot fetch is our problem.
+  if (userAgent && all.some((m) => NETWORK_DROP.test(m))) return true;
+  // Audit crawlers strip elements from the page and React then trips over the
+  // gap. The same error from a person's browser still reports.
+  if (isCrawler(userAgent) && all.some((m) => DOM_EDITED_UNDER_REACT.test(m))) return true;
   return all.some((m) => isTranslationDomConflict({ message: m }, page));
 }
 

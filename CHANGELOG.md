@@ -1,3 +1,7 @@
+## 2026-12-25: Sentry filters
+
+- Browser-noise rules updated to the copy every product shares (`sentry-client-noise.ts`): extension messaging, dropped connections, stackless automation errors and crawlers that edit the page.
+
 ## 2026-12-23: NeverPrompted content refresh pass (REFRESH verdicts)
 
 - **Refreshed the why-AI-writing post** (`/blog/why-ai-writing-sounds-like-ai`) with a sourced paragraph: Kobak et al., “Delving into ChatGPT usage in academic writing through excess vocabulary” (Science Advances, 2025), which covers over 15 million PubMed abstracts and suggests at least 13.5% of 2024 abstracts were processed with LLMs. The paper is in its external links, and the post now links to the humanizer review. The visible published date is unchanged, because the paragraph adds evidence and does not change the post's date.
