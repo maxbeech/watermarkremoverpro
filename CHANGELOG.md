@@ -1,3 +1,11 @@
+## 2026-12-26: Browser check over-cap message is accurate and names the next step (WatermarkRemoverPro)
+
+- **Removed an untrue claim from the over-cap footer.** It said the 1,500-word limit applies "for a check without an account". `/check` gives the checker no plan prop, so the cap is the same for signed-in and signed-out visitors. The message now reads "over the 1,500-word limit for one check".
+- **Named the next step.** The Run button is disabled over the cap, so the message now says "Trim it to 1,500 words or fewer to run the check." This is the first step of the free-check funnel that the Funnel Steward measured as the largest loss.
+- **Copy lives in `src/components/checker/over-cap-message.ts`** so it can be tested. The footer renders it unchanged in every other respect.
+- **Not changed.** Whether the browser check should carry a cap at all is still open (task `funnel:free-check:word-cap-decision`). The pricing page and README still say "no word limit". Those lines depend on that decision and were left for it.
+- **Tests.** `src/components/checker/over-cap-message.test.ts` pins the overage and cap wording, the next step, the absence of any account claim, and the no-truncation promise.
+
 ## 2026-12-25: Sentry filters
 
 - Browser-noise rules updated to the copy every product shares (`sentry-client-noise.ts`): extension messaging, dropped connections, stackless automation errors and crawlers that edit the page.
