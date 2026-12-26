@@ -13,6 +13,7 @@ import { track } from '@/lib/openhelm-analytics'
 import { recordCompletedCheck } from '@/lib/analytics-check'
 import { captureClientError } from '@/lib/client-errors'
 import { ResultView } from './result-view'
+import { overCapMessage } from './over-cap-message'
 
 /**
  * The check on its own, without the rewrite.
@@ -121,10 +122,7 @@ export function Checker({ wordCap = PLANS.anonymous.wordCap }: { wordCap?: numbe
         footer={
           overCap ? (
             <p className="border-t border-signal-200 bg-signal-50 px-4 py-3 text-sm leading-relaxed text-signal-800">
-              This document is {(words - wordCap).toLocaleString()} words over the{' '}
-              {wordCap.toLocaleString()}-word limit for a check without an account. Nothing has been
-              truncated or partially analysed, because a result measured on part of a document would
-              not describe the document.
+              {overCapMessage(words - wordCap, wordCap)}
             </p>
           ) : null
         }
