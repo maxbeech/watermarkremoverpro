@@ -63,6 +63,9 @@ change is on:
   / equivalent, keyed on `BRAND_ID`). Route files under `(site)/{vs,for,
   guide,in}/[slug]` never branch on brand themselves. They just render
   whichever array `BRAND_ID` selected.
+- Search snippets and visible pricing availability should reflect the current
+  deployment state; refresh competitor claims from the competitor's own
+  current product or API documentation and link those sources in the page.
 - The homepage: `src/components/marketing/homepage-watermarkremoverpro.tsx`
   and `homepage-neverprompted.tsx` are separate components (shared building
   blocks live in `homepage-fragments.tsx`); `(site)/page.tsx` picks one by

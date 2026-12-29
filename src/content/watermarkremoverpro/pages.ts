@@ -261,6 +261,7 @@ interface ComparisonSeed {
   slug: string
   competitor: string
   metaTitle: string
+  metaDescription?: string
   whatItIs: string[]
   keyDifference: string[]
   /**
@@ -281,13 +282,15 @@ const COMPARISON_SEEDS: ComparisonSeed[] = [
   {
     slug: 'originality-ai',
     competitor: 'Originality.ai',
-    metaTitle: 'WatermarkRemoverPro vs Originality.ai: checking your own work vs screening others’',
+    metaTitle: 'WatermarkRemoverPro vs Originality.ai: AI Detection Compared',
+    metaDescription:
+      'Compare Originality.ai’s AI, plagiarism and content checks with WatermarkRemoverPro’s on-device provenance check for your own writing. See what each can and cannot tell you.',
     whatItIs: [
-      'Originality.ai is aimed at publishers, agencies and content buyers who want to screen work submitted to them, typically alongside plagiarism checking. Its buyer is the commissioner, and its output is a score used to accept or reject a delivery.',
-      'It offers an API, and much of its use is bulk screening of freelance output.',
+      'Originality.ai describes a broader content-checking suite for publishers, agencies and other teams: its current scan can check for AI writing, plagiarism, factual claims, readability, grammar and content quality. Its buyer may be reviewing submitted work or checking material before publication.',
+      'Its December 2026 release introduced AI detection models 5.0 and 5.0 Max, with the company describing the first as faster and lower cost and Max as its higher-confidence, slower option. The models are offered through its app, bulk scans, browser extensions, API, MCP and Moodle. Originality.ai’s December 11 release and benchmark notes: https://originality.ai/blog/introducing-originality-5-0-and-max. API documentation: https://docs.originality.ai/scan.',
     ],
     keyDifference: [
-      'The audiences are opposite. Originality.ai exists to help a buyer evaluate a supplier. WatermarkRemoverPro exists to help the writer on the other side of that transaction understand and respond to the result.',
+      'The centre of gravity differs. Originality.ai offers several checks for teams reviewing content; WatermarkRemoverPro is for a writer checking their own file for a statistical provenance mark and understanding the limits of that result.',
       'That shapes everything: WatermarkRemoverPro runs the free check in your browser so unpublished drafts are not uploaded, and produces a report designed to be handed to someone else rather than a score designed to gate a payment.',
       'If your job genuinely is screening other people’s work, WatermarkRemoverPro is the wrong tool and we say so on every page. Learnaway is built for that.',
     ],
@@ -348,11 +351,22 @@ const COMPARISONS: LongTailPage[] = COMPARISON_SEEDS.map((seed) => {
     group: 'vs' as const,
     title: `WatermarkRemoverPro vs ${seed.competitor}`,
     metaTitle: seed.metaTitle,
-    metaDescription: `How WatermarkRemoverPro differs from ${seed.competitor}: a keyed provenance-mark test you run on your own writing, versus a detector that judges whether text reads as machine-generated.`,
+    metaDescription:
+      seed.metaDescription ??
+      `How WatermarkRemoverPro differs from ${seed.competitor}: a keyed provenance-mark test you run on your own writing, versus a detector that judges whether text reads as machine-generated.`,
     intro: `These tools get compared constantly and they are not substitutes. ${seed.competitor} and WatermarkRemoverPro measure different things for different people, and the most useful thing this page can do is be precise about which.`,
     sections: [
       { heading: `What ${seed.competitor} is`, body: seed.whatItIs },
       { heading: 'How WatermarkRemoverPro differs', body: seed.keyDifference },
+      ...(seed.slug === 'originality-ai'
+        ? [{
+            heading: 'The practical difference in what gets checked',
+            body: [
+              'Originality.ai’s scan is a multi-purpose review: depending on the checks selected, it can assess AI writing, plagiarism and other content quality signals. WatermarkRemoverPro asks a narrower question: whether the text shows a statistical provenance mark under the published reference scheme it tests. A result from one does not predict or replace a result from the other.',
+              'For an unpublished draft, the processing path matters too. WatermarkRemoverPro’s free check runs in the browser. Originality.ai’s API accepts submitted content and documents a stored scan by default, with an option to set storeScan to false. Teams should check the provider’s current retention and privacy terms before sending sensitive material. API documentation: https://docs.originality.ai/scan.',
+            ],
+          }]
+        : []),
       {
         heading: 'What neither of them can do',
         body: [

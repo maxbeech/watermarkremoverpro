@@ -1,3 +1,9 @@
+## 2026-12-29: WatermarkRemoverPro pricing and Originality.ai refresh
+
+- Updated `/vs/originality-ai` with Originality.ai's December 2026 5.0/5.0 Max release, its current scan scope and the distinction between a multi-check content scan and WatermarkRemoverPro's on-device provenance check. Added primary release and API documentation links.
+- Updated `/pricing` search description to state the £19 monthly Pro price and that checkout is unavailable on this deployment; the Pro card now shows that availability beside the price.
+- Added regression coverage for the current comparison facts, source link and pricing availability copy.
+
 ## 2026-12-26: Browser check over-cap message is accurate and names the next step (WatermarkRemoverPro)
 
 - **Removed an untrue claim from the over-cap footer.** It said the 1,500-word limit applies "for a check without an account". `/check` gives the checker no plan prop, so the cap is the same for signed-in and signed-out visitors. The message now reads "over the 1,500-word limit for one check".

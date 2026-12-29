@@ -14,7 +14,7 @@ import { stripeConfigured } from '@/lib/billing'
 export const metadata: Metadata = {
   title: 'Pricing',
   description:
-    'Checking is free and unlimited, in your browser, with no account. Rewriting is free up to a weekly token budget on the Standard engine; Pro removes the budget, adds the Pro rewrite engine, the dated PDF evidence report and metered API/MCP access to checking.',
+    `Pricing: unlimited browser checks are free. Pro is £${PLANS.pro.price} per month for unlimited rewriting, the Pro engine and a dated PDF report, but checkout is not currently available on this deployment.`,
   alternates: { canonical: '/pricing' },
 }
 
@@ -81,7 +81,7 @@ export default async function PricingPage() {
           <Tier
             name={PLANS.pro.name}
             price={`£${PLANS.pro.price}`}
-            note="per month"
+            note={billingLive ? 'per month' : 'per month · unavailable'}
             highlight
             features={[...PLANS.pro.features]}
             cta={
